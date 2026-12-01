@@ -1,0 +1,44 @@
+<svg width="925" height="1209" viewBox="0 0 925 1209" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="background" x1="462.5" y1="0" x2="462.5" y2="1209" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#10182B"/>
+      <stop offset="1" stop-color="#19182E"/>
+    </linearGradient>
+    <radialGradient id="indigo-glow" cx="0" cy="0" r="1" gradientTransform="translate(850 190) rotate(90) scale(550 550)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#7886FF" stop-opacity="0.3"/>
+      <stop offset="1" stop-color="#7886FF" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="rose-glow" cx="0" cy="0" r="1" gradientTransform="translate(90 900) rotate(90) scale(570 570)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#E87991" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#E87991" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="indigo-streak" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#B9C4FF" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#B9C4FF" stop-opacity="0.3"/>
+      <stop offset="1" stop-color="#B9C4FF" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="rose-streak" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#E9A0B4" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#E9A0B4" stop-opacity="0.24"/>
+      <stop offset="1" stop-color="#E9A0B4" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="925" height="1209" fill="url(#background)"/>
+  <rect width="925" height="1209" fill="url(#indigo-glow)"/>
+  <rect width="925" height="1209" fill="url(#rose-glow)"/>
+  <rect x="777.827" y="297" width="234.11" height="527.655" transform="rotate(30 777.827 297)" fill="url(#indigo-streak)"/>
+  <rect x="349.436" y="-10" width="234.112" height="578.872" transform="rotate(30 349.436 -10)" fill="url(#rose-streak)"/>
+  <g stroke="#B9C4FF" stroke-opacity="0.36" stroke-width="2">
+    <path d="M121 937V1046"/>
+    <path d="M142 1133L142 1209"/>
+    <path d="M50 857L50 942" stroke-opacity="0.7"/>
+    <path d="M209 1014L209 1086"/>
+    <path d="M184 894L184 966"/>
+    <path d="M78 1069L78 1122"/>
+    <path d="M175 1096L175 1140" stroke-opacity="0.4"/>
+    <path d="M56 978L56 1029" stroke-opacity="0.2"/>
+    <path d="M919 36L919 121" stroke-opacity="0.7"/>
+    <path d="M925 264L925 317"/>
+    <path d="M903 173L903 224" stroke-opacity="0.2"/>
+  </g>
+</svg>

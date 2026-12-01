@@ -1,0 +1,33 @@
+<svg width="1864" height="1228" viewBox="0 0 1864 1228" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="background" x1="932" y1="0" x2="932" y2="1228" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#111A2D"/>
+      <stop offset="1" stop-color="#1A192F"/>
+    </linearGradient>
+    <radialGradient id="indigo-glow" cx="0" cy="0" r="1" gradientTransform="translate(1590 160) rotate(90) scale(650 650)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#7886FF" stop-opacity="0.3"/>
+      <stop offset="1" stop-color="#7886FF" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="rose-glow" cx="0" cy="0" r="1" gradientTransform="translate(250 1120) rotate(90) scale(620 620)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#E87991" stop-opacity="0.24"/>
+      <stop offset="1" stop-color="#E87991" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="rose-streak" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#E9A0B4" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#E9A0B4" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#E9A0B4" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="rounded-background">
+      <rect width="1864" height="1228" rx="40"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#rounded-background)">
+    <rect width="1864" height="1228" fill="url(#background)"/>
+    <rect width="1864" height="1228" fill="url(#indigo-glow)"/>
+    <rect width="1864" height="1228" fill="url(#rose-glow)"/>
+    <rect width="402.32" height="1096.62" transform="matrix(-0.865326 0.501209 0.501209 0.865326 -190.858 422)" fill="url(#rose-streak)" opacity="0.65"/>
+    <rect x="2055.69" y="402" width="402.32" height="1096.62" transform="rotate(30.08 2055.69 402)" fill="url(#rose-streak)" opacity="0.65"/>
+    <ellipse cx="-40" cy="960" rx="330" ry="210" transform="rotate(-35 -40 960)" fill="#E87991" fill-opacity="0.12"/>
+    <ellipse cx="1900" cy="920" rx="330" ry="210" transform="rotate(-35 1900 920)" fill="#E87991" fill-opacity="0.12"/>
+  </g>
+</svg>
