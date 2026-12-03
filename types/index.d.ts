@@ -1,3 +1,19 @@
+type TipType = "good" | "improve";
+
+interface BaseTip {
+  type: TipType;
+  tip: string;
+}
+
+interface DetailedTip extends BaseTip {
+  explanation: string;
+}
+
+interface ScoredSection<T extends BaseTip = DetailedTip> {
+  score: number;
+  tips: T[];
+}
+
 interface Job {
   title: string;
   description: string;
@@ -16,43 +32,9 @@ interface Resume {
 
 interface Feedback {
   overallScore: number;
-  ATS: {
-    score: number;
-    tips: {
-      type: "good" | "improve";
-      tip: string;
-    }[];
-  };
-  toneAndStyle: {
-    score: number;
-    tips: {
-      type: "good" | "improve";
-      tip: string;
-      explanation: string;
-    }[];
-  };
-  content: {
-    score: number;
-    tips: {
-      type: "good" | "improve";
-      tip: string;
-      explanation: string;
-    }[];
-  };
-  structure: {
-    score: number;
-    tips: {
-      type: "good" | "improve";
-      tip: string;
-      explanation: string;
-    }[];
-  };
-  skills: {
-    score: number;
-    tips: {
-      type: "good" | "improve";
-      tip: string;
-      explanation: string;
-    }[];
-  };
+  ATS: ScoredSection<BaseTip>;
+  toneAndStyle: ScoredSection;
+  content: ScoredSection;
+  structure: ScoredSection;
+  skills: ScoredSection;
 }
