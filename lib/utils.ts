@@ -10,3 +10,5 @@ export function formatFileSize(bytes: number): string {
 
   return `${Number(size.toFixed(2))} ${units[unitIndex]}`;
 }
+
+export const generateUUID = () => crypto.randomUUID();

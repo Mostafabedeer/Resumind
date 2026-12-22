@@ -2,10 +2,91 @@ import { useState } from "react";
 import Navbar from "../../components/Navbar";
 import Uploader from "../../components/FileUploader";
 import FileUploader from "../../components/FileUploader";
+import { usePuterStore } from "../../lib/puter";
+import { convertPdfToImage } from "../../lib/pdf2img";
+import { parseFeedback } from "../../lib/feedback";
+import { generateUUID } from "../../lib/utils";
+import { prepareInstructions } from "../../constants";
 
 function Upload() {
   const [isProcessing, setIsProcessing] = useState(false);
+  const [statusText, setStatusText] = useState("");
   const [file, setFile] = useState<File | null>(null);
+  const { fs, kv, ai, isLoading } = usePuterStore();
+
+  async function handleAnaylzeResume(
+    companyName: string,
+    jobTitle: string,
+    jobDescription: string,
+    file: File,
+  ) {
+    setIsProcessing(true);
+    setStatusText("Preparing your resume...");
+
+    setStatusText("Uploadin your resume...");
+    const uploadedFile = await fs.upload([file]);
+    if (!uploadedFile) {
+      setStatusText("Error:failed to upload your resume.");
+      return;
+    }
+
+    setStatusText("Converting your resume to image...");
+    const imageFile = await convertPdfToImage(file);
+
+    if (!imageFile.file) {
+      setStatusText("Error:failed to convert your resume to image.");
+      return;
+    }
+
+    const uploadedImage = await fs.upload([imageFile.file]);
+
+    if (!uploadedImage) {
+      setStatusText("Error:failed to upload your resume image.");
+      return;
+    }
+
+    setStatusText("Preparing you data...");
+
+    const uuid = generateUUID();
+
+    const data = {
+      id: uuid,
+      resumePath: uploadedFile.path,
+      imagePath: uploadedImage?.path,
+      companyName,
+      jobTitle,
+      jobDescription,
+      feedback: "",
+    };
+
+    kv.set(`resume:${uuid}`, JSON.stringify(data));
+
+    setStatusText("Analyzing...");
+
+    try {
+      const feedback = await ai.feedback(
+        uploadedImage.path,
+        prepareInstructions({ jobTitle, jobDescription }),
+      );
+      const content = feedback?.message?.content;
+
+      if (!content) {
+        setStatusText("Error: failed to analyze resume. The AI returned no feedback.");
+        return;
+      }
+
+      data.feedback = parseFeedback(content);
+    } catch (error) {
+      console.error("Failed to process AI feedback:", error);
+      setStatusText("Error: failed to analyze resume feedback. Please try again.");
+      return;
+    }
+
+    kv.set(`resume:${uuid}`, JSON.stringify(data));
+
+    setStatusText("Anaylsis complete, redircting....");
+    console.log(data);
+  }
 
   function handleSelectedFile(file: File | null) {
     setFile(file);
@@ -21,11 +102,9 @@ function Upload() {
     const jobTitle = formData.get("job-title") as string;
     const jobDescription = formData.get("job-description") as string;
 
-    console.log({
-      companyName,
-      jobTitle,
-      jobDescription,
-    });
+    if (!file) return;
+
+    handleAnaylzeResume(companyName, jobTitle, jobDescription, file);
   }
   return (
     <div className='page-background min-h-dvh py-3'>
@@ -79,7 +158,7 @@ function Upload() {
               </div>
             ) : (
               <div>
-                <h2>processing your resume...</h2>
+                <h2>{statusText}</h2>
                 <img
                   src='/public/images/resume-scan.gif'
                   alt='Processing...'
