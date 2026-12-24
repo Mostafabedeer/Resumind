@@ -51,12 +51,16 @@ const FileUploader = ({ onFileSelect, file }: FileUploaderProps) => {
               <button
                 type='button'
                 className='p-2 cursor-pointer'
+                aria-label='Remove selected file'
                 onClick={(e) => {
                   e.stopPropagation();
                   onFileSelect?.(null);
                 }}
               >
-                <img src='/icons/cross.svg' alt='remove' className='w-4 h-4' />
+                <span
+                  aria-hidden='true'
+                  className='icon-mask icon-cross size-4 text-gray-700 dark:text-gray-200'
+                />
               </button>
             </div>
           ) : (

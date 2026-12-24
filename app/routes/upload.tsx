@@ -7,12 +7,14 @@ import { convertPdfToImage } from "../../lib/pdf2img";
 import { parseFeedback } from "../../lib/feedback";
 import { generateUUID } from "../../lib/utils";
 import { prepareInstructions } from "../../constants";
+import { useNavigate } from "react-router";
 
 function Upload() {
   const [isProcessing, setIsProcessing] = useState(false);
   const [statusText, setStatusText] = useState("");
   const [file, setFile] = useState<File | null>(null);
   const { fs, kv, ai, isLoading } = usePuterStore();
+  const navigate = useNavigate();
 
   async function handleAnaylzeResume(
     companyName: string,
@@ -71,28 +73,33 @@ function Upload() {
       const content = feedback?.message?.content;
 
       if (!content) {
-        setStatusText("Error: failed to analyze resume. The AI returned no feedback.");
+        setStatusText(
+          "Error: failed to analyze resume. The AI returned no feedback.",
+        );
         return;
       }
 
       data.feedback = parseFeedback(content);
     } catch (error) {
       console.error("Failed to process AI feedback:", error);
-      setStatusText("Error: failed to analyze resume feedback. Please try again.");
+      setStatusText(
+        "Error: failed to analyze resume feedback. Please try again.",
+      );
       return;
     }
 
     kv.set(`resume:${uuid}`, JSON.stringify(data));
 
     setStatusText("Anaylsis complete, redircting....");
-    console.log(data);
+
+    navigate(`/resume/${uuid}`);
   }
 
   function handleSelectedFile(file: File | null) {
     setFile(file);
   }
 
-  function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
+  function handleSubmit(e: React.SubmitEvent<HTMLFormElement>) {
     e.preventDefault();
     const form = e.currentTarget.closest("form");
     if (!form) return;
@@ -112,7 +119,7 @@ function Upload() {
         <Navbar />
         <section className='main-section'>
           <div className='page-heading'>
-            <h1>smart feedback for your dreak job</h1>
+            <h1>smart feedback for your dream job</h1>
             {!isProcessing ? (
               <div>
                 <h2>Drop your resmue for ATS score and improvment tips</h2>
@@ -137,10 +144,10 @@ function Upload() {
                   </div>
                   <div className='form-div'>
                     <label htmlFor='job-description'>Job Description</label>
-                    <input
-                      type='text'
+                    <textarea
                       id='job-description'
                       name='job-description'
+                      rows={5}
                       required
                     />
                   </div>
