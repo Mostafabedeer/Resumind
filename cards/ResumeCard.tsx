@@ -5,14 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { clearResumePreview, loadResumePreview } from "../lib/resume-preview";
 
 function ResumeCard({
-  resume: {
-    id,
-    createdAt,
-    companyName,
-    jobTitle,
-    imagePath,
-    feedback,
-  },
+  resume: { id, createdAt, companyName, jobTitle, imagePath, feedback },
 }: {
   resume: Resume;
 }) {
@@ -94,12 +87,12 @@ function ResumeCard({
         <div className='resume-card-header'>
           <div className='flex flex-col gap-2'>
             {companyName && (
-              <h2 className='text-dark-blue-100 text-xl font-semibold sm:text-3xl tracking-[-2%] ml-0.5 sm:ml-1'>
+              <h2 className='text-dark-blue-100 text-xl font-semibold sm:text-2xl tracking-[-2%] ml-0.5 sm:ml-1'>
                 {companyName}
               </h2>
             )}
             {jobTitle && (
-              <h3 className='text-sm sm:text-xl text-dark-200'>{jobTitle}</h3>
+              <h3 className='text-sm sm:text-lg text-dark-200'>{jobTitle}</h3>
             )}
             <p className='text-xs text-dark-200 sm:text-sm'>
               {hasSubmittedAt ? (
@@ -109,6 +102,13 @@ function ResumeCard({
               ) : (
                 "Submission date unavailable"
               )}
+            </p>
+            <p
+              className='inline-flex w-fit items-center gap-1 rounded-full border border-[var(--surface-border)] bg-[var(--surface-background)] px-2.5 py-1 text-xs font-semibold text-[var(--brand-primary)]'
+              aria-label={`ATS score: ${feedback.ATS.score} out of 100`}
+            >
+              <span>ATS score</span>
+              <span>{feedback.ATS.score}/100</span>
             </p>
           </div>
           <div className='shrink-0'>
