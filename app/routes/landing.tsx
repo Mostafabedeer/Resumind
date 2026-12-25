@@ -1,5 +1,6 @@
 import { Link } from "react-router";
 import { createSeoMeta } from "../lib/seo";
+import { usePuterStore } from "../../lib/puter";
 import RolefitBrand from "../../components/RolefitBrand";
 
 const authPath = "/auth?next=%2Fdashboard";
@@ -34,6 +35,8 @@ export function meta() {
 }
 
 export default function Landing() {
+  const { auth, isLoading } = usePuterStore();
+
   return (
     <div className='page-background min-h-dvh overflow-hidden'>
       <div className='page-container'>
@@ -49,12 +52,23 @@ export default function Landing() {
             >
               How it works
             </a>
-            <Link
-              to={authPath}
-              className='rounded-full border border-[var(--surface-border)] px-4 py-2 text-sm font-semibold text-dark-blue-100 transition hover:bg-[var(--surface-background)] sm:px-5'
-            >
-              Sign in
-            </Link>
+            {auth.isAuthenticated ? (
+              <button
+                type='button'
+                onClick={() => void auth.signOut()}
+                disabled={isLoading}
+                className='rounded-full border border-[var(--surface-border)] px-4 py-2 text-sm font-semibold text-dark-blue-100 transition hover:bg-[var(--surface-background)] disabled:cursor-not-allowed disabled:opacity-60 sm:px-5'
+              >
+                {isLoading ? "Signing out..." : "Sign out"}
+              </button>
+            ) : (
+              <Link
+                to={authPath}
+                className='rounded-full border border-[var(--surface-border)] px-4 py-2 text-sm font-semibold text-dark-blue-100 transition hover:bg-[var(--surface-background)] sm:px-5'
+              >
+                Sign in
+              </Link>
+            )}
           </nav>
         </header>
 
