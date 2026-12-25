@@ -263,7 +263,7 @@ function Upload() {
               <div>
                 <h2>{statusText}</h2>
                 <img
-                  src='/public/images/resume-scan.gif'
+                  src='/images/resume-scan.gif'
                   alt='Processing...'
                   className='mx-auto mb-4 w-60 '
                 />
