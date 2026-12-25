@@ -140,7 +140,7 @@ export default function Landing() {
                   >
                     ✦
                   </span>
-                  <span>Unlimited AI resume feedback with Google Gemma 4</span>
+                  <span>AI-powered resume feedback with Google Gemma 4</span>
                 </span>
               </div>
               <h1 className='max-w-3xl text-5xl font-semibold leading-[1.05] tracking-tight sm:text-6xl lg:text-7xl'>
