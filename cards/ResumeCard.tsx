@@ -1,10 +1,18 @@
+import { Link } from "react-router";
 import ScoreCircle from "../components/ScoreCircle";
 import { usePuterStore } from "../lib/puter";
 import { useEffect, useRef, useState } from "react";
 import { clearResumePreview, loadResumePreview } from "../lib/resume-preview";
 
 function ResumeCard({
-  resume: { id, companyName, jobTitle, imagePath, resumePath, feedback },
+  resume: {
+    id,
+    createdAt,
+    companyName,
+    jobTitle,
+    imagePath,
+    feedback,
+  },
 }: {
   resume: Resume;
 }) {
@@ -16,6 +24,8 @@ function ResumeCard({
   const [imageStatus, setImageStatus] = useState<
     "loading" | "loaded" | "error"
   >("loading");
+  const submittedAt = createdAt ? new Date(createdAt) : null;
+  const hasSubmittedAt = submittedAt && Number.isFinite(submittedAt.getTime());
 
   useEffect(() => {
     const card = cardRef.current;
@@ -72,42 +82,13 @@ function ResumeCard({
     };
   }, [fs.read, imagePath, isNearViewport, retryCount]);
 
-  async function handleOpenResume(event: React.MouseEvent<HTMLAnchorElement>) {
-    event.preventDefault();
-
-    const pdfWindow = window.open("", "_blank");
-    if (!pdfWindow) {
-      window.location.assign(`/resume/${encodeURIComponent(id)}`);
-      return;
-    }
-
-    pdfWindow.document.title = "Loading resume PDF...";
-    pdfWindow.document.body.textContent = "Loading resume PDF...";
-
-    try {
-      const resumeBlob = await fs.read(resumePath);
-      if (!resumeBlob) throw new Error("Resume PDF is unavailable");
-
-      const pdfUrl = URL.createObjectURL(
-        new Blob([resumeBlob], { type: "application/pdf" }),
-      );
-      window.addEventListener("pagehide", () => URL.revokeObjectURL(pdfUrl), {
-        once: true,
-      });
-      pdfWindow.location.href = pdfUrl;
-    } catch {
-      pdfWindow.document.body.textContent = "Unable to open this resume PDF.";
-    }
-  }
-
   return (
     <div
       ref={cardRef}
       className='resume-card relative animate-in fade-in duration-100'
     >
-      <a
-        href={`/resume/${encodeURIComponent(id)}`}
-        onClick={(event) => void handleOpenResume(event)}
+      <Link
+        to={`/resume/${encodeURIComponent(id)}`}
         className='flex min-h-0 flex-1 flex-col gap-4'
       >
         <div className='resume-card-header'>
@@ -120,6 +101,15 @@ function ResumeCard({
             {jobTitle && (
               <h3 className='text-sm sm:text-xl text-dark-200'>{jobTitle}</h3>
             )}
+            <p className='text-xs text-dark-200 sm:text-sm'>
+              {hasSubmittedAt ? (
+                <time dateTime={createdAt}>
+                  Submitted {submittedAt.toLocaleString()}
+                </time>
+              ) : (
+                "Submission date unavailable"
+              )}
+            </p>
           </div>
           <div className='shrink-0'>
             <ScoreCircle score={feedback.overallScore} />
@@ -159,7 +149,7 @@ function ResumeCard({
             </div>
           )}
         </div>
-      </a>
+      </Link>
       {imageStatus === "error" && (
         <button
           type='button'

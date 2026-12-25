@@ -171,10 +171,42 @@
   }
 }
 
+@keyframes sparkle-burst {
+  0% {
+    color: #fbbf24;
+    opacity: 0;
+    transform: scale(0.15) rotate(0deg);
+  }
+  35% {
+    color: #f472b6;
+    opacity: 1;
+    transform: scale(1.35) rotate(126deg);
+  }
+  70% {
+    color: #22d3ee;
+    opacity: 0.8;
+    transform: scale(0.9) rotate(252deg);
+  }
+  100% {
+    color: #a78bfa;
+    opacity: 0;
+    transform: scale(0.15) rotate(360deg);
+  }
+}
+
+.sparkle-star {
+  animation: sparkle-burst 2.4s ease-in-out infinite;
+  transform-origin: center;
+}
+
 @media (prefers-reduced-motion: reduce) {
   h1 {
     animation: none;
     background-position: 50% 50%;
+  }
+
+  .sparkle-star {
+    animation: none;
   }
 }
 

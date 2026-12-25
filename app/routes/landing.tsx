@@ -7,15 +7,15 @@ const authPath = "/auth?next=%2Fdashboard";
 const features = [
   {
     number: "01",
-    title: "Know how you match",
+    title: "See your ATS score",
     description:
-      "See an overall score that helps you understand how your resume lines up with the role.",
+      "Understand how your resume matches the role and where you can improve its ATS compatibility.",
   },
   {
     number: "02",
     title: "Get practical feedback",
     description:
-      "Find clear, role-specific suggestions to strengthen your resume before you apply.",
+      "Get clear, role-specific suggestions to improve your resume before you apply.",
   },
   {
     number: "03",
@@ -29,7 +29,7 @@ export function meta() {
   return createSeoMeta({
     title: "Rolefit | Find Your Match. Move Forward.",
     description:
-      "Compare your resume with a target role, get clear AI-powered feedback, and make your next career move with confidence using Rolefit.",
+      "Check your resume's ATS score against a target role and get clear, AI-powered suggestions to improve it with Rolefit.",
   });
 }
 
@@ -59,17 +59,96 @@ export default function Landing() {
         </header>
 
         <div>
-          <section className='grid items-center gap-12 py-14 sm:py-20 lg:grid-cols-[1.05fr_0.95fr] lg:gap-14 lg:py-24'>
+          <section className='grid items-center gap-12 py-14 sm:py-20 lg:grid-cols-[1.05fr_0.95fr] lg:gap-14 lg:py-16'>
             <div className='relative z-10 flex flex-col items-start'>
-              <span className='mb-5 rounded-full border border-[var(--surface-border)] bg-[var(--surface-background)] px-4 py-2 text-xs font-semibold uppercase tracking-[0.16em] text-dark-200 shadow-sm sm:text-sm'>
-                Your next opportunity starts here
-              </span>
+              <div className='relative mb-7 inline-flex max-w-full'>
+                <span
+                  className='sparkle-star pointer-events-none absolute -left-3 -top-3 text-lg'
+                  style={{ animationDelay: "-0.2s" }}
+                  aria-hidden='true'
+                >
+                  ✦
+                </span>
+                <span
+                  className='sparkle-star pointer-events-none absolute -right-2 -top-3 text-sm'
+                  style={{ animationDelay: "-0.8s" }}
+                  aria-hidden='true'
+                >
+                  ✧
+                </span>
+                <span
+                  className='sparkle-star pointer-events-none absolute -bottom-3 left-2 text-sm'
+                  style={{ animationDelay: "-1.4s" }}
+                  aria-hidden='true'
+                >
+                  ✦
+                </span>
+                <span
+                  className='sparkle-star pointer-events-none absolute -bottom-2 right-3 text-lg'
+                  style={{ animationDelay: "-2s" }}
+                  aria-hidden='true'
+                >
+                  ✧
+                </span>
+                <span
+                  className='sparkle-star pointer-events-none absolute -left-6 top-1/2 text-sm'
+                  style={{ animationDelay: "-0.3s" }}
+                  aria-hidden='true'
+                >
+                  ✦
+                </span>
+                <span
+                  className='sparkle-star pointer-events-none absolute -right-6 top-1/3 text-lg'
+                  style={{ animationDelay: "-1.1s" }}
+                  aria-hidden='true'
+                >
+                  ✧
+                </span>
+                <span
+                  className='sparkle-star pointer-events-none absolute -left-4 bottom-1/4 text-xs'
+                  style={{ animationDelay: "-1.8s" }}
+                  aria-hidden='true'
+                >
+                  ✧
+                </span>
+                <span
+                  className='sparkle-star pointer-events-none absolute -right-4 bottom-1/4 text-sm'
+                  style={{ animationDelay: "-0.7s" }}
+                  aria-hidden='true'
+                >
+                  ✦
+                </span>
+                <span
+                  className='sparkle-star pointer-events-none absolute left-1/3 -top-5 text-xs'
+                  style={{ animationDelay: "-1.5s" }}
+                  aria-hidden='true'
+                >
+                  ✦
+                </span>
+                <span
+                  className='sparkle-star pointer-events-none absolute bottom-0 right-1/3 text-xs'
+                  style={{ animationDelay: "-0.5s" }}
+                  aria-hidden='true'
+                >
+                  ✧
+                </span>
+                <span className='relative inline-flex items-center gap-2 rounded-full border border-[var(--surface-border)] bg-[var(--surface-background)] px-4 py-2 text-xs font-semibold text-[var(--brand-primary)] shadow-sm sm:text-sm'>
+                  <span
+                    className='sparkle-star text-amber-400'
+                    style={{ animationDelay: "-0.6s" }}
+                    aria-hidden='true'
+                  >
+                    ✦
+                  </span>
+                  <span>Unlimited AI resume feedback with Google Gemma 4</span>
+                </span>
+              </div>
               <h1 className='max-w-3xl text-5xl font-semibold leading-[1.05] tracking-tight sm:text-6xl lg:text-7xl'>
                 Make your next move with confidence.
               </h1>
               <p className='mt-6 max-w-xl text-base leading-7 text-dark-200 sm:text-lg sm:leading-8'>
-                Get clear, AI-powered feedback on your resume, tailored to the
-                job you want—so you can focus on taking the next step.
+                Get your ATS score and clear, AI-powered suggestions to improve
+                your resume for the job you want.
               </p>
               <div className='mt-8 flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:items-center'>
                 <Link
@@ -84,11 +163,6 @@ export default function Landing() {
                 >
                   See how it works
                 </a>
-              </div>
-              <div className='mt-5'>
-                <p className='text-sm font-semibold text-[var(--brand-primary)]'>
-                  Unlimited AI resume feedback with Google Gemma 4
-                </p>
               </div>
             </div>
 
@@ -116,7 +190,7 @@ export default function Landing() {
                 <div className='mt-3 flex items-center justify-between rounded-xl bg-[var(--surface-muted)] px-4 py-3'>
                   <div>
                     <p className='text-xs font-semibold uppercase tracking-wide text-dark-200'>
-                      Overall score
+                      ATS score
                     </p>
                     <p className='mt-1 text-sm font-semibold text-dark-blue-100'>
                       Your next steps, made clear
