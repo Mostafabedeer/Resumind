@@ -33,17 +33,20 @@ function Navbar() {
 
   return (
     <>
-      <nav className='navbar resume-nav'>
+      <nav className='navbar resume-nav items-center gap-2'>
         <RolefitBrand />
-        <div className='flex items-center gap-2'>
-          <Link to='/upload' className='primary-button w-fit'>
+        <div className='flex min-w-0 flex-1 items-center justify-end gap-1 sm:w-auto sm:gap-2'>
+          <Link
+            to='/upload'
+            className='primary-button w-fit flex-1 whitespace-nowrap px-2 text-center sm:flex-none sm:px-4'
+          >
             Upload Resume
           </Link>
           <button
             type='button'
             onClick={() => void handleSignOut()}
             disabled={isSigningOut}
-            className='whitespace-nowrap rounded-full border border-[var(--surface-border)] px-4 py-2 text-sm font-semibold text-dark-blue-100 transition hover:bg-[var(--surface-background)] disabled:cursor-not-allowed disabled:opacity-60'
+            className='flex-1 whitespace-nowrap rounded-full border border-[var(--surface-border)] px-2 py-2 text-xs font-semibold text-dark-blue-100 transition hover:bg-[var(--surface-background)] disabled:cursor-not-allowed disabled:opacity-60 sm:flex-none sm:px-4 sm:text-sm'
           >
             {isSigningOut ? "Signing out..." : "Sign out"}
           </button>

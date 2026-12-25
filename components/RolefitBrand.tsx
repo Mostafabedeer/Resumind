@@ -1,8 +1,10 @@
 import { useId } from "react";
 import { Link } from "react-router";
+import { usePuterStore } from "../lib/puter";
 
 function RolefitBrand({ className = "" }: { className?: string }) {
   const gradientId = `rolefit-brand-gradient-${useId().replace(/:/g, "")}`;
+  const isAuthenticated = usePuterStore((state) => state.auth.isAuthenticated);
 
   return (
     <Link
@@ -41,7 +43,7 @@ function RolefitBrand({ className = "" }: { className?: string }) {
           fill='var(--brand-symbol-stem)'
         />
       </svg>
-      <span>Rolefit</span>
+      <span className={isAuthenticated ? "hidden sm:inline" : ""}>Rolefit</span>
     </Link>
   );
 }
