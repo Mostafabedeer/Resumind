@@ -12,8 +12,18 @@ import ThemeToggle from "../components/ThemeToggle";
 import "./app.css";
 import { usePuterStore } from "../lib/puter";
 import { useEffect } from "react";
+import { createSeoMeta } from "./lib/seo";
+
+export function meta() {
+  return createSeoMeta({
+    title: "Resumind | AI Resume Analyzer & ATS Feedback",
+    description:
+      "Analyze your resume against a target role with AI-powered ATS scoring and actionable feedback.",
+  });
+}
 
 export const links: Route.LinksFunction = () => [
+  { rel: "icon", href: "/favicon.ico" },
   { rel: "preconnect", href: "https://fonts.googleapis.com" },
   {
     rel: "preconnect",

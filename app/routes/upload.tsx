@@ -8,6 +8,16 @@ import { parseFeedback } from "../../lib/feedback";
 import { generateUUID } from "../../lib/utils";
 import { prepareInstructions } from "../../constants";
 import { useNavigate } from "react-router";
+import { createSeoMeta } from "../lib/seo";
+
+export function meta() {
+  return createSeoMeta({
+    title: "Analyze Your Resume | Resumind",
+    description:
+      "Upload a PDF resume and compare it with a job description to receive an AI-powered ATS score and actionable improvement tips.",
+    noIndex: true,
+  });
+}
 
 function Upload() {
   const [isProcessing, setIsProcessing] = useState(false);

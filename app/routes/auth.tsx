@@ -1,12 +1,15 @@
 import { useEffect } from "react";
 import { usePuterStore } from "../../lib/puter";
 import { useLocation, useNavigate } from "react-router";
+import { createSeoMeta } from "../lib/seo";
 
-function meta() {
-  return [
-    { title: "Resumind | Auth" },
-    { name: "description", content: "Sign in to creat an account" },
-  ];
+export function meta() {
+  return createSeoMeta({
+    title: "Sign In | Resumind",
+    description:
+      "Sign in to Resumind to analyze your resume against job descriptions and review personalized ATS feedback.",
+    noIndex: true,
+  });
 }
 
 function Auth() {

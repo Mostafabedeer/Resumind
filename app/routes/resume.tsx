@@ -4,6 +4,16 @@ import ATS from "../../components/feedback/ATS";
 import Details from "../../components/feedback/details";
 import { useEffect, useState } from "react";
 import { usePuterStore } from "../../lib/puter";
+import { createSeoMeta } from "../lib/seo";
+
+export function meta() {
+  return createSeoMeta({
+    title: "Resume Review | Resumind",
+    description:
+      "View your resume's AI-generated ATS score, strengths, and tailored recommendations for your target job.",
+    noIndex: true,
+  });
+}
 
 function Resume() {
   const { resumeId } = useParams();
@@ -41,6 +51,7 @@ function Resume() {
 
       setFeedback(data.feedback);
       console.log({ resumeUrl, imageUrl, feedback: data.feedback });
+      console.log(data);
     };
 
     loadResume();
@@ -58,10 +69,10 @@ function Resume() {
           </span>
         </Link>
       </nav>
-      <div className='flex flex-col-reverse md:flex-row gap-8 md:gap-16 items-center justify-center w-full h-full px-4 py-8 md:px-16 md:py-12 md:items-start lg:py-0'>
-        <section className="feedback-section bg-[url('/images/bg-small.svg')] rounded-2xl ">
+      <div className='flex flex-col-reverse lg:flex-row gap-8 md:gap-16 items-center justify-center w-full h-full px-4 py-8 md:px-16 md:py-12 lg:items-start lg:py-0'>
+        <section className="feedback-section bg-[url('/images/bg-small.svg')] rounded-2xl lg:sticky lg:top-[5vh] lg:h-[90vh]">
           {imageUrl && resumeUrl && (
-            <div className='animate-in fade-in duration-1000  max-sm:m-0 h-[90%] md:sticky md:top-[5vh] md:left-1/2 md:w-full md:h-[80vh] max-wxl:h-fit w-fit '>
+            <div className='animate-in fade-in duration-1000 max-sm:m-0 h-[90%] w-full max-wxl:h-fit'>
               <a href={resumeUrl} target='_blank' rel='noopener noreferrer'>
                 <img
                   src={imageUrl}
@@ -72,7 +83,7 @@ function Resume() {
             </div>
           )}
         </section>
-        <section className='feedback-section md:h-[90vh] md:overflow-y-auto'>
+        <section className='feedback-section'>
           <h2 className='text-2xl sm:text-4xl text-gray-900 dark:text-gray-200 font-bold'>
             Resume Review
           </h2>
@@ -81,7 +92,7 @@ function Resume() {
               <Summary feedback={feedback} />
               <ATS
                 score={feedback.ATS.score || 0}
-                suggetions={feedback.ATS.tips || []}
+                suggestions={feedback.ATS.tips || []}
               />
               <Details feedback={feedback} />
             </div>

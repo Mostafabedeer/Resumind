@@ -5,12 +5,14 @@ import { resumes } from "../../constants";
 import type { Route } from "./+types/home";
 import { usePuterStore } from "../../lib/puter";
 import { useNavigate } from "react-router";
+import { createSeoMeta } from "../lib/seo";
 
 export function meta({}: Route.MetaArgs) {
-  return [
-    { title: "Resmind" },
-    { name: "description", content: "Smart feedback for your dream job!" },
-  ];
+  return createSeoMeta({
+    title: "AI Resume Analyzer & ATS Score | Resumind",
+    description:
+      "Track job applications and get AI-powered resume feedback, ATS scores, and actionable tips tailored to your target role.",
+  });
 }
 
 export default function Home() {
