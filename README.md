@@ -1,18 +1,14 @@
-# Welcome to React Router!
+# Rolefit
 
-A modern, production-ready template for building full-stack React applications using React Router.
+Rolefit helps job seekers compare a resume with a target role, understand their match, and get actionable AI-powered feedback.
 
-[![Open in StackBlitz](https://developer.stackblitz.com/img/open_in_stackblitz.svg)](https://stackblitz.com/github/remix-run/react-router-templates/tree/main/default)
+## Product features
 
-## Features
+- Compare a resume against a target job description.
+- Get AI-generated match insights and practical resume suggestions.
+- Keep resume reviews organized in a personal dashboard.
 
-- 🚀 Server-side rendering
-- ⚡️ Hot Module Replacement (HMR)
-- 📦 Asset bundling and optimization
-- 🔄 Data loading and mutations
-- 🔒 TypeScript by default
-- 🎉 TailwindCSS for styling
-- 📖 [React Router docs](https://reactrouter.com/)
+The app is built with React, TypeScript, Tailwind CSS, and React Router Framework Mode.
 
 ## Getting Started
 
@@ -80,7 +76,7 @@ Make sure to deploy the output of `npm run build`
 
 ## Styling
 
-This template comes with [Tailwind CSS](https://tailwindcss.com/) already configured for a simple default starting experience. You can use whatever CSS framework you prefer.
+Rolefit uses [Tailwind CSS](https://tailwindcss.com/) with a shared light and dark brand palette, plus the Rolefit display, interface, and metric typefaces.
 
 ---
 

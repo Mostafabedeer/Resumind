@@ -12,7 +12,7 @@ import { createSeoMeta } from "../lib/seo";
 
 export function meta() {
   return createSeoMeta({
-    title: "Analyze Your Resume | Resumind",
+    title: "Review Your Resume | Rolefit",
     description:
       "Upload a PDF resume and compare it with a job description to receive an AI-powered ATS score and actionable improvement tips.",
     noIndex: true,

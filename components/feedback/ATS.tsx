@@ -11,14 +11,6 @@ interface ATSProps {
 }
 
 const ATS: React.FC<ATSProps> = ({ score, suggestions }) => {
-  // Determine background gradient based on score
-  const gradientClass =
-    score > 69
-      ? "from-green-100"
-      : score > 49
-        ? "from-yellow-100"
-        : "from-red-100";
-
   // Determine icon based on score
   const iconSrc =
     score > 69
@@ -32,21 +24,23 @@ const ATS: React.FC<ATSProps> = ({ score, suggestions }) => {
     score > 69 ? "Great Job!" : score > 49 ? "Good Start" : "Needs Improvement";
 
   return (
-    <div
-      className={`bg-gradient-to-b ${gradientClass} to-white rounded-2xl shadow-md w-full p-6`}
-    >
+    <div className='w-full rounded-2xl border border-[var(--surface-border)] bg-[var(--surface-background)] p-6 shadow-md'>
       {/* Top section with icon and headline */}
       <div className='flex items-center gap-4 mb-6'>
         <img src={iconSrc} alt='ATS Score Icon' className='w-12 h-12' />
         <div>
-          <h2 className='text-2xl font-bold'>ATS Score - {score}/100</h2>
+          <h2 className='text-2xl font-bold text-dark-blue-100'>
+            ATS Score - {score}/100
+          </h2>
         </div>
       </div>
 
       {/* Description section */}
       <div className='mb-6'>
-        <h3 className='text-xl font-semibold mb-2'>{subtitle}</h3>
-        <p className='text-gray-600 mb-4'>
+        <h3 className='mb-2 text-xl font-semibold text-dark-blue-100'>
+          {subtitle}
+        </h3>
+        <p className='mb-4 text-dark-200'>
           This score represents how well your resume is likely to perform in
           Applicant Tracking Systems used by employers.
         </p>
@@ -67,8 +61,8 @@ const ATS: React.FC<ATSProps> = ({ score, suggestions }) => {
               <p
                 className={
                   suggestion.type === "good"
-                    ? "text-green-700"
-                    : "text-amber-700"
+                    ? "text-badge-green-text"
+                    : "text-badge-yellow-text"
                 }
               >
                 {suggestion.tip}
@@ -79,7 +73,7 @@ const ATS: React.FC<ATSProps> = ({ score, suggestions }) => {
       </div>
 
       {/* Closing encouragement */}
-      <p className='text-gray-700 italic'>
+      <p className='text-dark-200 italic'>
         Keep refining your resume to improve your chances of getting past ATS
         filters and into the hands of recruiters.
       </p>

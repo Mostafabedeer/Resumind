@@ -61,7 +61,7 @@ const CategoryContent = ({
 }) => {
   return (
     <div className='flex flex-col gap-4 items-center w-full'>
-      <div className='bg-gray-50 w-full rounded-lg px-3 py-3 sm:px-5 sm:py-4 grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4'>
+      <div className='grid w-full grid-cols-1 gap-3 rounded-lg bg-[var(--surface-muted)] px-3 py-3 sm:grid-cols-2 sm:gap-4 sm:px-5 sm:py-4'>
         {tips.map((tip, index) => (
           <div className='flex flex-row gap-2 items-center min-w-0' key={index}>
             <img
@@ -71,7 +71,7 @@ const CategoryContent = ({
               alt='score'
               className='size-4 sm:size-5 shrink-0'
             />
-            <p className='text-sm sm:text-base md:text-xl text-gray-500 break-words'>
+            <p className='break-words text-sm text-dark-200 sm:text-base md:text-xl'>
               {tip.tip}
             </p>
           </div>
@@ -84,8 +84,8 @@ const CategoryContent = ({
             className={cn(
               "flex flex-col gap-2 rounded-2xl p-3 sm:p-4",
               tip.type === "good"
-                ? "bg-green-50 border border-green-200 text-green-700"
-                : "bg-yellow-50 border border-yellow-200 text-yellow-700",
+                ? "border border-[var(--surface-border)] bg-badge-green text-badge-green-text"
+                : "border border-[var(--surface-border)] bg-badge-yellow text-badge-yellow-text",
             )}
           >
             <div className='flex flex-row gap-2 items-center'>

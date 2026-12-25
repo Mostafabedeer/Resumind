@@ -40,10 +40,10 @@ const FileUploader = ({ onFileSelect, file }: FileUploaderProps) => {
               <img src='/images/pdf.png' alt='pdf' className='size-6' />
               <div className='flex items-center space-x-3'>
                 <div>
-                  <p className='text-xs font-medium text-gray-700  max-w-xs'>
+                  <p className='max-w-xs text-xs font-medium text-dark-blue-100'>
                     {file.name}
                   </p>
-                  <p className='text-sm text-gray-500'>
+                  <p className='text-sm text-dark-200'>
                     {formatFileSize(file.size)}
                   </p>
                 </div>
@@ -59,7 +59,7 @@ const FileUploader = ({ onFileSelect, file }: FileUploaderProps) => {
               >
                 <span
                   aria-hidden='true'
-                  className='icon-mask icon-cross size-4 text-gray-700 dark:text-gray-200'
+                  className='icon-mask icon-cross size-4 text-dark-blue-100'
                 />
               </button>
             </div>
@@ -68,11 +68,11 @@ const FileUploader = ({ onFileSelect, file }: FileUploaderProps) => {
               <div className='mx-auto w-16 h-16 flex items-center justify-center mb-2'>
                 <img src='/icons/info.svg' alt='upload' className='size-12' />
               </div>
-              <p className=' text-gray-500'>
+              <p className='text-dark-200'>
                 <span className='font-semibold'>Click to upload</span> or drag
                 and drop
               </p>
-              <p className=' text-gray-500 text-sm'>
+              <p className='text-dark-200 text-sm'>
                 PDF (max {formatFileSize(maxFileSize)})
               </p>
             </div>

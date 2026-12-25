@@ -2,13 +2,16 @@ import { useEffect, useState } from "react";
 
 type Theme = "light" | "dark";
 
-const THEME_STORAGE_KEY = "resumind-theme";
+const THEME_STORAGE_KEY = "rolefit-theme";
+const LEGACY_THEME_STORAGE_KEY = "resumind-theme";
 
 function ThemeToggle() {
   const [theme, setTheme] = useState<Theme>("light");
 
   useEffect(() => {
-    const savedTheme = window.localStorage.getItem(THEME_STORAGE_KEY);
+    const savedTheme =
+      window.localStorage.getItem(THEME_STORAGE_KEY) ??
+      window.localStorage.getItem(LEGACY_THEME_STORAGE_KEY);
     const initialTheme =
       savedTheme === "light" || savedTheme === "dark"
         ? savedTheme
@@ -17,6 +20,7 @@ function ThemeToggle() {
           : "light";
 
     document.documentElement.dataset.theme = initialTheme;
+    window.localStorage.setItem(THEME_STORAGE_KEY, initialTheme);
     setTheme(initialTheme);
   }, []);
 

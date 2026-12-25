@@ -16,14 +16,26 @@ import { createSeoMeta } from "./lib/seo";
 
 export function meta() {
   return createSeoMeta({
-    title: "Resumind | AI Resume Analyzer & ATS Feedback",
+    title: "Rolefit | AI Resume & Job Match Insights",
     description:
-      "Analyze your resume against a target role with AI-powered ATS scoring and actionable feedback.",
+      "Compare your resume with a target role, understand your match, and get actionable AI-powered feedback with Rolefit.",
   });
 }
 
 export const links: Route.LinksFunction = () => [
-  { rel: "icon", href: "/favicon.ico" },
+  {
+    rel: "icon",
+    href: "/rolefit-icon.svg",
+    type: "image/svg+xml",
+    sizes: "any",
+  },
+  {
+    rel: "icon",
+    href: "/rolefit-icon-dark.svg",
+    type: "image/svg+xml",
+    sizes: "any",
+    media: "(prefers-color-scheme: dark)",
+  },
   { rel: "preconnect", href: "https://fonts.googleapis.com" },
   {
     rel: "preconnect",
@@ -32,7 +44,7 @@ export const links: Route.LinksFunction = () => [
   },
   {
     rel: "stylesheet",
-    href: "https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap",
+    href: "https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Red+Hat+Text:wght@600;700&family=Source+Code+Pro:wght@500;600&display=swap",
   },
 ];
 

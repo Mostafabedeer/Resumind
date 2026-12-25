@@ -1,6 +1,6 @@
 import type { MetaDescriptor } from "react-router";
 
-const siteName = "Resumind";
+const siteName = "Rolefit";
 
 type SeoOptions = {
   title: string;
@@ -17,7 +17,7 @@ export function createSeoMeta({
     { title },
     { name: "description", content: description },
     { name: "application-name", content: siteName },
-    { name: "theme-color", content: "#f3f6fc" },
+    { name: "theme-color", content: "#ffffff" },
     { property: "og:type", content: "website" },
     { property: "og:site_name", content: siteName },
     { property: "og:title", content: title },

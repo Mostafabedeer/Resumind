@@ -4,13 +4,13 @@ import ScoreGauge from "../ScoreGauge";
 const Category = ({ title, score }: { title: string; score: number }) => {
   const textColor =
     score > 70
-      ? "text-green-600"
+      ? "text-badge-green-text"
       : score > 49
-        ? "text-yellow-600"
-        : "text-red-600";
+        ? "text-badge-yellow-text"
+        : "text-badge-red-text";
 
   return (
-    <div className='resume-summary dark:bg-gray-800'>
+    <div className='resume-summary'>
       <div className='category'>
         <div className='flex flex-row gap-2 items-center justify-center'>
           <p className='text-base sm:text-lg md:text-2xl'>{title}</p>
@@ -26,7 +26,7 @@ const Category = ({ title, score }: { title: string; score: number }) => {
 
 const Summary = ({ feedback }: { feedback: Feedback }) => {
   return (
-    <div className='bg-white dark:bg-gray-800 rounded-2xl shadow-md w-full'>
+    <div className='w-full rounded-2xl border border-[var(--surface-border)] bg-[var(--surface-background)] shadow-md'>
       <div className='flex flex-row items-center p-4 gap-4 sm:gap-8'>
         <ScoreGauge score={feedback.overallScore} />
 
@@ -34,7 +34,7 @@ const Summary = ({ feedback }: { feedback: Feedback }) => {
           <h2 className='text-sm sm:text-lg md:text-2xl font-bold'>
             Your Resume Score
           </h2>
-          <p className='text-xs sm:text-sm text-gray-500'>
+          <p className='text-xs text-dark-200 sm:text-sm'>
             This score is calculated based on the variables listed below.
           </p>
         </div>

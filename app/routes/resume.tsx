@@ -5,10 +5,11 @@ import Details from "../../components/feedback/details";
 import { useEffect, useState } from "react";
 import { usePuterStore } from "../../lib/puter";
 import { createSeoMeta } from "../lib/seo";
+import RolefitBrand from "../../components/RolefitBrand";
 
 export function meta() {
   return createSeoMeta({
-    title: "Resume Review | Resumind",
+    title: "Resume Review | Rolefit",
     description:
       "View your resume's AI-generated ATS score, strengths, and tailored recommendations for your target job.",
     noIndex: true,
@@ -59,18 +60,19 @@ function Resume() {
   return (
     <main className='pt-0!'>
       <nav className='resume-nav'>
-        <Link className='back-button' to='/'>
+        <RolefitBrand />
+        <Link className='back-button' to='/dashboard'>
           <span
             aria-hidden='true'
-            className='icon-mask icon-back size-2.5 sm:size-4 text-gray-950 dark:text-gray-200'
+            className='icon-mask icon-back size-2.5 sm:size-4 text-dark-blue-100'
           />
-          <span className='font-semibold  text-gray-800 dark:text-gray-300 text-xs sm:text-base tracking-wide'>
-            Back to homepage
+          <span className='font-semibold text-dark-blue-100 text-xs sm:text-base tracking-wide'>
+            Back to your reviews
           </span>
         </Link>
       </nav>
       <div className='flex flex-col-reverse lg:flex-row gap-8 md:gap-16 items-center justify-center w-full h-full px-4 py-8 md:px-16 md:py-12 lg:items-start lg:py-0'>
-        <section className="feedback-section bg-[url('/images/bg-small.svg')] rounded-2xl lg:sticky lg:top-[5vh] lg:h-[90vh]">
+        <section className='feedback-section rounded-2xl bg-[var(--surface-background)] lg:sticky lg:top-[5vh] lg:h-[90vh]'>
           {imageUrl && resumeUrl && (
             <div className='animate-in fade-in duration-1000 max-sm:m-0 h-[90%] w-full max-wxl:h-fit'>
               <a href={resumeUrl} target='_blank' rel='noopener noreferrer'>
@@ -84,7 +86,7 @@ function Resume() {
           )}
         </section>
         <section className='feedback-section'>
-          <h2 className='text-2xl sm:text-4xl text-gray-900 dark:text-gray-200 font-bold'>
+          <h2 className='text-2xl sm:text-4xl text-dark-blue-100 font-bold'>
             Resume Review
           </h2>
           {feedback ? (
